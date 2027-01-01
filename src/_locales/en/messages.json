@@ -1,0 +1,26 @@
+{
+  "extName": {
+    "message": "Hawk Translate",
+    "description": "Extension name shown in Firefox and on AMO"
+  },
+  "extDesc": {
+    "message": "Translate anywhere, watch YouTube, Netflix, Prime Video & LinkedIn Learning with dual subtitles, and make flash cards. No account.",
+    "description": "Short description shown in AMO listings and about:addons"
+  },
+  "menuTranslate": {
+    "message": "Translate selection",
+    "description": "Context menu item shown when right-clicking selected text"
+  },
+  "menuDisableSite": {
+    "message": "Disable Hawk Translate on this site",
+    "description": "Context menu item that turns off the select-to-translate bubble on the current site"
+  },
+  "menuEnableSite": {
+    "message": "Enable Hawk Translate on this site",
+    "description": "Context menu item that turns the bubble back on for a site where it was disabled"
+  },
+  "badgeOff": {
+    "message": "off",
+    "description": "Short badge text shown on the toolbar icon when Hawk Translate is disabled on the current site"
+  }
+}

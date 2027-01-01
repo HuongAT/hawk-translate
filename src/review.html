@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Review saved words &mdash; Hawk Translate</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header>
+    <img src="icons/hawk.svg" width="24" height="24" alt="">
+    <h1>Review saved words</h1>
+    <span id="dueCount" class="due-count"></span>
+  </header>
+
+  <main>
+    <!-- Empty / done states -->
+    <div id="message" class="message" hidden>
+      <p id="messageText" class="message-text"></p>
+      <div class="message-actions">
+        <button id="studyAllBtn" class="btn" type="button" hidden>Study all saved words</button>
+        <button id="reviewAgainBtn" class="btn" type="button" hidden>Review again</button>
+        <button id="optionsBtn" class="btn ghost" type="button">Manage saved words</button>
+      </div>
+    </div>
+
+    <!-- Flash card -->
+    <div id="card" class="card" hidden>
+      <div class="card-meta">
+        <span id="cardProgress" class="card-progress"></span>
+        <span id="cardBox" class="card-box"></span>
+      </div>
+
+      <div class="face">
+        <span id="frontLang" class="face-lang"></span>
+        <div class="face-row">
+          <button id="frontSpeak" class="spk" type="button" title="Listen" aria-label="Listen">&#128266;</button>
+          <div id="frontText" class="face-text"></div>
+        </div>
+      </div>
+
+      <div id="back" class="face back" hidden>
+        <div class="face-divider"></div>
+        <span id="backLang" class="face-lang"></span>
+        <div class="face-row">
+          <button id="backSpeak" class="spk" type="button" title="Listen" aria-label="Listen">&#128266;</button>
+          <div id="backText" class="face-text"></div>
+        </div>
+        <div id="backDict" class="dict" hidden></div>
+      </div>
+
+      <div class="controls">
+        <button id="flipBtn" class="btn primary" type="button">Show answer</button>
+        <div id="gradeRow" class="grade-row" hidden>
+          <button id="missBtn" class="btn miss" type="button">Missed <kbd>1</kbd></button>
+          <button id="gotBtn" class="btn got" type="button">Got it <kbd>2</kbd></button>
+        </div>
+      </div>
+      <p class="hint"><kbd>Space</kbd> to flip / continue</p>
+    </div>
+  </main>
+
+  <script src="lib/languages.js"></script>
+  <script src="lib/tts.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>

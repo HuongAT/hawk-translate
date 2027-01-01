@@ -1,0 +1,32 @@
+/* Hawk Translate — dictation practice (core/dictation.js).
+   The panel itself is shadow DOM; these light-DOM rules only place its host
+   and hide the subtitle overlay while a dictation session runs. Loaded after
+   the site stylesheets, and !important'd against the players' own styles. */
+
+.hawk-dict-host {
+  position: absolute !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: 16% !important;
+  width: min(640px, 92%) !important;
+  z-index: 2147483647 !important;
+}
+
+/* Hide the subtitle text (that's the exercise) without changing layout: the
+   YouTube overlay measures its lines to page long cues. The lines force
+   pointer-events/user-select back on, hence the doubled class. */
+.hawk-dict-hidden {
+  opacity: 0 !important;
+}
+.hawk-dict-hidden.hawk-dict-hidden * {
+  pointer-events: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* YouTube's own captions give the answer away if CC is on (Prime's are
+   already hidden under .hawk-bl-active while our overlay runs). */
+#movie_player.hawk-dict-active .ytp-caption-window-container,
+.html5-video-player.hawk-dict-active .ytp-caption-window-container {
+  display: none !important;
+}

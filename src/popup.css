@@ -1,0 +1,172 @@
+/* Light palette (default) */
+:root {
+  --bg: #ffffff;
+  --fg: #1a2232;
+  --muted: #667085;
+  --border: #e2e8f0;
+  --surface: #f7fafc;
+  --accent: #873c1e;
+  --accent-fg: #ffffff;
+  --danger-bg: #fff4ec;
+  --danger-fg: #9a3412;
+  --danger-border: #f1b896;
+}
+
+/* Explicit dark theme override */
+:root[data-theme="dark"] {
+  --bg: #151a23;
+  --fg: #e6edf7;
+  --muted: #95a2b6;
+  --border: #2a3343;
+  --surface: #1d242f;
+  --accent: #d2684a;
+  --accent-fg: #1a1008;
+  --danger-bg: #2a1a12;
+  --danger-fg: #f4a47a;
+  --danger-border: #6b3a23;
+}
+
+/* Auto (no data-theme): follow OS when it's dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151a23;
+    --fg: #e6edf7;
+    --muted: #95a2b6;
+    --border: #2a3343;
+    --surface: #1d242f;
+    --accent: #d2684a;
+    --accent-fg: #1a1008;
+    --danger-bg: #2a1a12;
+    --danger-fg: #f4a47a;
+    --danger-border: #6b3a23;
+  }
+}
+
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+body {
+  width: 360px;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+header h1 { font-size: 14px; font-weight: 600; margin: 0; flex: 1; }
+
+main, .view { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.row { display: flex; gap: 8px; align-items: flex-end; }
+.row-actions { justify-content: space-between; align-items: center; }
+.field { display: flex; flex-direction: column; gap: 4px; flex: 1; font-size: 12px; color: var(--muted); }
+
+select, textarea, button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+select { width: 100%; }
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 72px;
+  font-family: inherit;
+  padding-right: 34px;
+}
+.input-wrap { position: relative; }
+.speaker-overlay { position: absolute; top: 6px; right: 6px; padding: 2px 4px; }
+
+textarea:focus, select:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.hint { font-size: 11px; color: var(--muted); }
+
+button { cursor: pointer; }
+button.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+  font-weight: 600;
+  padding: 6px 14px;
+}
+button.primary:disabled { opacity: 0.6; cursor: default; }
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  font-size: 16px;
+  color: var(--muted);
+  border-radius: 4px;
+}
+.icon-btn:hover { background: var(--surface); color: var(--fg); }
+
+.footer-row {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.link-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.link-btn:hover { text-decoration: underline; }
+
+.output {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+.output-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.output-head-actions { display: flex; align-items: center; gap: 2px; }
+.icon-btn.on { color: var(--accent); }
+.provider-label { font-size: 11px; color: var(--muted); }
+.output-text { white-space: pre-wrap; word-wrap: break-word; font-size: 14px; }
+
+.dict {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.dict-title {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--accent); margin-bottom: 4px;
+}
+.dict-entry { display: flex; gap: 8px; font-size: 12px; line-height: 1.5; align-items: baseline; }
+.dict-pos { font-style: italic; color: var(--muted); flex: 0 0 60px; }
+.dict-terms { flex: 1; }
+
+.error-box {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-fg);
+  border-radius: 8px;
+  padding: 10px;
+}
+.error-msg { margin: 0 0 8px; font-size: 13px; }
+.chooser { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chooser-label { font-size: 12px; color: var(--danger-fg); }
+.chip {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--danger-border);
+}
+.chip:hover { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }

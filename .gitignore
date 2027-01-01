@@ -1,0 +1,17 @@
+# build output
+dist/
+*.zip
+*.xpi
+*.crx
+
+# private or machine-local files
+CLAUDE*.md
+.claude/
+.last_session
+.env*
+*.pem
+*.key
+*api_key*
+.DS_Store
+.vscode/
+.idea/

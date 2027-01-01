@@ -1,0 +1,19 @@
+name: Test and build
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gjs zip
+      - name: Check JavaScript syntax
+        run: find src platform test -name '*.js' -not -path 'src/pdfjs/*' -print0 | xargs -0 -n1 node --check
+      - run: ./build.sh

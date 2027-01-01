@@ -1,0 +1,59 @@
+/* Hawk Bilingual — LinkedIn Learning-specific styles (li-subs.js). The shared
+   overlay/line/button rules come from sites/pv/pv-subs.css, loaded before
+   this file (its Prime-only selectors simply never match here). */
+
+/* Hide the player's own rendered captions while our overlay is active, so the
+   original line isn't drawn twice. */
+.hawk-bl-active .vjs-text-track-display {
+  visibility: hidden !important;
+}
+
+/* Low by default; lifted clear of the control bar while it is on screen.
+   li-subs.js toggles .hawk-bl-raised from the bar's measured visibility and
+   sets --hawk-li-lift to its height. LinkedIn's build does not hide the bar
+   via video.js's usual .vjs-user-inactive.vjs-playing classes, so a pure-CSS
+   rule on those never fired. */
+.video-js .hawk-bl-overlay {
+  bottom: 6% !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+.video-js .hawk-bl-overlay.hawk-bl-raised {
+  bottom: var(--hawk-li-lift, 88px) !important;
+}
+.video-js .hawk-bl-line {
+  font-family: inherit !important;
+}
+
+/* The button sits in video.js's control bar beside the captions menu, so it
+   takes the bar's own sizing (vjs-control) and only needs its icon centred. */
+.video-js .hawk-bl-btn.hawk-li-btn {
+  width: 40px !important;
+  height: 100% !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  color: inherit !important;
+  opacity: 0.9 !important;
+}
+.video-js .hawk-bl-btn.hawk-li-btn:hover { opacity: 1 !important; }
+.video-js .hawk-bl-btn.hawk-li-btn.hawk-bl-disabled { opacity: 0.35 !important; }
+
+/* The chooser panel is hosted on document.body (or the fullscreen element)
+   and positioned above the button by li-subs.js (right/bottom/max-height). */
+.hawk-bl-panel-host.hawk-li-panel-host {
+  position: fixed !important;
+  overflow-y: auto !important;
+  border-radius: 8px !important;
+}
+
+/* Text sized from the player's width (li-subs.js sets --hawk-li-fs), not the
+   viewport's vw like the shared rules, so a small inline player on a wide
+   window doesn't get oversized, wrapping lines. */
+.video-js .hawk-bl-line {
+  max-width: 94% !important;
+}
+.video-js .hawk-bl-line-a {
+  font-size: calc(var(--hawk-li-fs, 18px) * var(--hawk-bl-scale, 1)) !important;
+}
+.video-js .hawk-bl-line-b {
+  font-size: calc(var(--hawk-li-fs, 18px) * 0.85 * var(--hawk-bl-scale, 1)) !important;
+}
