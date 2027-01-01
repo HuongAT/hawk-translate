@@ -1,0 +1,28 @@
+/* Hawk Bilingual — Netflix-specific styles. The shared overlay/button/panel
+   rules come from sites/pv/pv-subs.css, which doubles as the extension's
+   generic UI stylesheet (its Prime-only selectors simply never match here). */
+
+/* Hide Netflix's own rendered captions while our overlay is active, so the
+   original line isn't drawn twice. */
+.hawk-bl-active .player-timedtext,
+.hawk-bl-active [class*="timedtext"] {
+  visibility: hidden !important;
+}
+
+/* Netflix stretches a transparent interaction layer over the player whose
+   stacking context buries anything injected inside the player container.
+   The button and panel are therefore hosted on document.body (or the
+   fullscreen element) and pinned to the viewport instead. */
+.hawk-bl-btn.hawk-bl-btn-float,
+.hawk-bl-panel-host {
+  position: fixed !important;
+}
+
+/* Controls-up lift, decoupled from Prime's. Both adapters toggle the same
+   .hawk-bl-raised class, but the two players' control clusters are different
+   heights, so Prime's tuned 18% (pv-subs.css) should not silently retune
+   Netflix. This keeps Netflix at the long-standing 24% until it's checked on a
+   real title; loaded after pv-subs.css, so equal specificity wins. */
+.hawk-bl-overlay.hawk-bl-raised {
+  bottom: 24% !important;
+}

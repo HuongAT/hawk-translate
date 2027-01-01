@@ -1,0 +1,112 @@
+/* Hawk Translate — YouTube bilingual subtitles (yt-subs.js).
+   The overlay lives in the light DOM on purpose: its text must be selectable
+   so content.js's bubble and ☆ save work on it, and Chrome cannot read
+   selections made inside shadow roots. Everything is hawk-yt- namespaced and
+   defensively !important'd against YouTube's own styles. */
+
+.hawk-yt-overlay {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  /* Low position while the player controls are hidden; see the raised rule
+     below. Slides like YouTube's own captions. */
+  bottom: 3% !important;
+  z-index: 60 !important; /* above .ytp-chrome-bottom, below YT dialogs */
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+  pointer-events: none !important;
+  text-align: center !important;
+  transition: bottom 0.2s ease-out !important;
+}
+
+/* The player tags itself ytp-autohide while its controls are faded out.
+   Whenever they're on screen (mouse activity, paused), lift the lines clear
+   of the progress bar. #movie_player is the overlay's host (yt-subs.js
+   playerEl); the class variant covers builds that drop the id. */
+#movie_player:not(.ytp-autohide) .hawk-yt-overlay,
+.html5-video-player:not(.ytp-autohide) .hawk-yt-overlay {
+  bottom: 12% !important;
+}
+
+.hawk-yt-line {
+  display: inline-block !important;
+  max-width: 88% !important;
+  pointer-events: auto !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  cursor: text !important;
+  background: rgba(8, 8, 8, 0.75) !important;
+  color: #fff !important;
+  font-family: "YouTube Noto", Roboto, system-ui, sans-serif !important;
+  font-size: calc(clamp(14px, 2.2vw, 28px) * var(--hawk-yt-scale, 1)) !important;
+  line-height: 1.35 !important;
+  padding: 0.15em 0.45em !important;
+  border-radius: 4px !important;
+  /* One visual row, always: a cue too long for the row is time-sliced into
+     fitting chunks by yt-subs.js (chunkFor/splitToFit) — never wrapped,
+     shrunk, or truncated. */
+  white-space: nowrap !important;
+  overflow: hidden !important; /* scroll container: makes scrollWidth reliable for splitToFit */
+}
+
+/* Translation line tinted like Prime/Netflix/LinkedIn (pv-subs.css) so the
+   eye separates the two languages at a glance. */
+.hawk-yt-line-b {
+  color: #ffe08a !important;
+  font-size: calc(clamp(12px, 1.85vw, 24px) * var(--hawk-yt-scale, 1)) !important;
+}
+
+.hawk-yt-btn {
+  position: relative !important;
+}
+
+/* YouTube's stylesheet inflates percentage-sized SVGs in player buttons
+   (renders larger than the button box); pin ours to the button. */
+.hawk-yt-btn svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hawk-yt-btn.hawk-yt-on::after,
+.hawk-yt-btn.hawk-yt-err::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 30% !important;
+  right: 30% !important;
+  bottom: 6px !important;
+  height: 2px !important;
+  border-radius: 1px !important;
+  background: #d2684a !important;
+}
+
+.hawk-yt-btn.hawk-yt-err::after {
+  background: #f4a47a !important;
+}
+
+.hawk-yt-btn.hawk-yt-disabled {
+  opacity: 0.35 !important;
+  cursor: default !important;
+}
+
+.hawk-yt-panel-host {
+  position: absolute !important;
+  right: 12px !important;
+  bottom: 64px !important;
+  z-index: 70 !important;
+  /* Same fade curve as YouTube's own control bar. */
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 1, 1) !important;
+}
+
+/* Ride the control bar's auto-hide: fade out with the controls and come back
+   with mouse activity, like the button that opens the panel. :not(:focus-within)
+   keeps it on screen mid-interaction — e.g. while a <select> popup is open,
+   no mousemove reaches the player and YouTube would otherwise hide it under
+   the user (a chosen pair closes the panel anyway via applyPair). */
+#movie_player.ytp-autohide .hawk-yt-panel-host:not(:focus-within),
+.html5-video-player.ytp-autohide .hawk-yt-panel-host:not(:focus-within) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

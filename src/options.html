@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hawk Translate &mdash; Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <img src="icons/hawk.svg" width="28" height="28" alt="">
+    <h1>Hawk Translate &mdash; Options</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Target language</h2>
+      <p class="muted">The language you want things translated <em>into</em>. Defaulted to your browser&rsquo;s language on first install.</p>
+      <label class="field">
+        <span>Target</span>
+        <select id="targetLang"></select>
+      </label>
+    </section>
+
+    <section>
+      <h2>Selection bubble</h2>
+      <p class="muted">What happens when you select text on a page:</p>
+      <label class="radio"><input type="radio" name="bubbleMode" value="icon"> Show a small hawk icon; translate when I click it</label>
+      <label class="radio"><input type="radio" name="bubbleMode" value="instant"> Translate immediately and show the bubble <em>(default)</em></label>
+      <label class="radio"><input type="radio" name="bubbleMode" value="off"> Do nothing on selection (use the toolbar popup or right-click menu)</label>
+      <div class="divider"></div>
+      <p class="muted">Bubble style:</p>
+      <label class="radio"><input type="radio" name="bubbleStyle" value="classic"> <strong>Classic</strong> &mdash; compact: one speaker, translation in body</label>
+      <label class="radio"><input type="radio" name="bubbleStyle" value="card"> <strong>Card</strong> &mdash; original and translation stacked, a speaker on each <em>(default)</em></label>
+      <div class="divider"></div>
+      <label class="field">
+        <span>Auto-close bubble after <em class="muted">(seconds; 0 to disable)</em></span>
+        <input id="bubbleAutoCloseSec" type="number" min="0" max="120" step="1">
+      </label>
+      <p class="muted">Hovering the bubble cancels the timer.</p>
+    </section>
+
+    <section>
+      <h2>Popup behavior</h2>
+      <label class="radio"><input type="checkbox" id="autoFillSelection"> Auto-fill the popup with the page&rsquo;s current selection and translate it immediately</label>
+    </section>
+
+    <section>
+      <h2>PDF files</h2>
+      <p class="muted">Browsers restrict extensions from running on their built-in PDF viewer, so the select-to-translate bubble cannot appear on PDFs. Turn this on to open PDFs in Hawk Translate&rsquo;s bundled viewer instead, where selection works normally.</p>
+      <label class="radio"><input type="checkbox" id="pdfViewer"> Open PDFs in Hawk Translate&rsquo;s viewer</label>
+      <p class="muted">Limitations: works for public web PDFs only. PDFs that require login/cookies and local <code>file://</code> PDFs are not supported in this release.</p>
+    </section>
+
+    <section>
+      <h2>YouTube bilingual subtitles</h2>
+      <p class="muted">Adds a button to the YouTube player that shows two of the video&rsquo;s caption tracks at once &mdash; for example the original language on top and your language below (using YouTube&rsquo;s own auto-translated captions). No translation provider is used, and nothing leaves YouTube. Not available on live streams.</p>
+      <label class="radio"><input type="checkbox" id="ytSubsEnabled"> Show the bilingual-subtitles button on YouTube</label>
+      <p class="muted">Tip: pause the video and select subtitle text to translate or &#9734;-save it like any other text.</p>
+    </section>
+
+    <section>
+      <h2>Prime Video, Netflix &amp; LinkedIn Learning bilingual subtitles</h2>
+      <p class="muted">Adds a button to the Amazon Prime Video, Netflix and LinkedIn Learning players that shows two subtitle lines at once: pair two of the title&rsquo;s own subtitle languages, machine-translate the original track into your language (using the provider above), or load your own subtitle file.</p>
+      <label class="radio"><input type="checkbox" id="blEnabled"> Show the bilingual-subtitles button on Prime Video, Netflix and LinkedIn Learning</label>
+      <p class="muted small">Machine-translated subtitles are cached per title, so re-watching never re-translates. <span id="blCacheStats">&hellip;</span>
+        <button type="button" id="blCacheClear" class="history-action-btn">Clear cache</button></p>
+    </section>
+
+    <section id="historySection">
+      <h2>Translation history</h2>
+      <p class="muted">Saved locally on your device. Nothing is sent anywhere. Use it to build a personal vocabulary list, then export for Anki or your notes.</p>
+
+      <label class="radio"><input type="checkbox" id="historyEnabled"> Save translations to my local history</label>
+
+      <div class="field">
+        <span>Keep history for</span>
+        <select id="historyRetentionDays">
+          <option value="7">7 days</option>
+          <option value="30">30 days</option>
+          <option value="90">90 days</option>
+          <option value="365">1 year</option>
+          <option value="0">Forever</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span>Maximum entries</span>
+        <select id="historyMaxEntries">
+          <option value="500">500</option>
+          <option value="2000">2,000</option>
+          <option value="10000">10,000</option>
+          <option value="0">Unlimited</option>
+        </select>
+      </div>
+
+      <p class="muted small" id="historyUsage">Storing 0 entries.</p>
+      <p class="muted small">History expires by &ldquo;last seen&rdquo; date &mdash; words you keep re-translating stay alive. If both settings are reached, the older limit applies.</p>
+
+      <div class="divider"></div>
+
+      <div class="history-toolbar">
+        <input id="historySearch" type="search" placeholder="Search text or translation&hellip;">
+
+        <div class="history-row">
+          <span class="history-row-label">Levels</span>
+          <div class="history-levels" aria-label="Filter by level">
+            <label><input type="checkbox" class="history-level" value="word" checked> Words</label>
+            <label><input type="checkbox" class="history-level" value="phrase" checked> Phrases</label>
+            <label><input type="checkbox" class="history-level" value="sentence" checked> Sentences</label>
+          </div>
+        </div>
+
+        <div class="history-row">
+          <span class="history-row-label">Date</span>
+          <select id="historyDateRange" class="history-toolbar-select" aria-label="Date range">
+            <option value="0">All time</option>
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+
+        <div class="history-row history-row-action">
+          <span class="history-row-label">Export</span>
+          <select id="historyExportFormat" class="history-toolbar-select" aria-label="Export format">
+            <option value="tsv-anki">TSV &mdash; Anki</option>
+            <option value="csv-excel">CSV &mdash; Excel</option>
+            <option value="json">JSON &mdash; full backup</option>
+            <option value="txt">Plain text</option>
+            <option value="markdown">Markdown table</option>
+          </select>
+          <button id="historyExportBtn" type="button" class="history-action-btn" disabled>Export 0 entries</button>
+        </div>
+
+        <div class="history-row history-row-action">
+          <span class="history-row-label">Clear</span>
+          <select id="historyClearScope" class="history-toolbar-select" aria-label="Clear scope">
+            <option value="matching">Matching 0 entries</option>
+            <option value="all">ALL entries</option>
+          </select>
+          <button id="historyClearBtn" type="button" class="history-action-btn" disabled>Clear</button>
+        </div>
+
+        <div class="history-row" id="historySitesRow" hidden>
+          <span class="history-row-label">Site</span>
+          <select id="historySitesSelect" class="history-toolbar-select" aria-label="Filter by site">
+            <option value="">All sites</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="history-table-wrap">
+        <table class="history-table" id="historyTable" hidden>
+          <thead>
+            <tr>
+              <th>Original</th>
+              <th>Translation</th>
+              <th>Site</th>
+              <th>Level</th>
+              <th>Seen</th>
+              <th>Last seen</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="historyTbody"></tbody>
+        </table>
+        <p id="historyEmpty" class="history-empty muted">No history yet. Start translating to build your list.</p>
+        <button id="historyLoadMore" type="button" class="history-loadmore" hidden>Load more</button>
+      </div>
+    </section>
+
+    <section id="savedWordsSection">
+      <h2>Saved words</h2>
+      <p class="muted">Tap the &#9734; on any translation to save it here, then review your words as flash cards. Saved words live in their own list &mdash; unlike history, they&rsquo;re never auto-deleted.</p>
+
+      <label class="radio"><input type="checkbox" id="savedWordsEnabled"> Show the &#9734; save button on translations</label>
+
+      <p class="muted small" id="savedWordsStat">No saved words yet.</p>
+
+      <div class="history-toolbar">
+        <input id="cardsSearch" type="search" placeholder="Search text or translation&hellip;">
+      </div>
+
+      <div class="cards-actions">
+        <button id="reviewNowBtn" type="button" class="history-action-btn" disabled>Review now</button>
+        <select id="cardsExportFormat" class="history-toolbar-select" aria-label="Export format">
+          <option value="tsv-anki">TSV &mdash; Anki</option>
+          <option value="csv-excel">CSV &mdash; Excel</option>
+          <option value="json">JSON &mdash; full backup</option>
+          <option value="txt">Plain text</option>
+          <option value="markdown">Markdown table</option>
+        </select>
+        <button id="cardsExportBtn" type="button" class="history-action-btn" disabled>Export</button>
+        <button id="cardsClearBtn" type="button" class="history-action-btn" disabled>Clear all</button>
+      </div>
+
+      <div class="history-table-wrap">
+        <table class="history-table" id="cardsTable" hidden>
+          <thead>
+            <tr>
+              <th>Original</th>
+              <th>Translation</th>
+              <th>Languages</th>
+              <th>Box</th>
+              <th>Due</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cardsTbody"></tbody>
+        </table>
+        <p id="cardsEmpty" class="history-empty muted">No saved words yet. Tap the &#9734; on any translation to add one.</p>
+        <button id="cardsLoadMore" type="button" class="history-loadmore" hidden>Load more</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Disabled sites</h2>
+      <p class="muted">The select-to-translate bubble is turned off on these sites. Right-click on any page to add or remove the current site from this list; the toolbar icon shows an &ldquo;off&rdquo; badge when you&rsquo;re on a disabled site. The toolbar popup and right-click <em>Translate</em> still work everywhere.</p>
+      <ul id="disabledSites" class="site-list"></ul>
+      <p id="noDisabledSites" class="muted">No sites disabled yet.</p>
+    </section>
+
+    <section>
+      <h2>Popup theme</h2>
+      <label class="radio"><input type="radio" name="popupTheme" value="auto"> Follow system (default)</label>
+      <label class="radio"><input type="radio" name="popupTheme" value="light"> Light</label>
+      <label class="radio"><input type="radio" name="popupTheme" value="dark"> Dark</label>
+    </section>
+
+    <section>
+      <h2>Translation provider</h2>
+      <p class="muted">If a translation fails or the text is too long, you&rsquo;ll be offered the other providers inline &mdash; no need to change this setting.</p>
+      <label class="radio"><input type="radio" name="provider" value="google-gtx"> Google (free, unofficial)</label>
+      <label class="radio"><input type="radio" name="provider" value="mymemory"> MyMemory (free, ~5k words/day; 500 chars/request)</label>
+      <label class="radio"><input type="radio" name="provider" value="deepl"> DeepL (needs your API key)</label>
+      <label class="radio"><input type="radio" name="provider" value="azure"> Microsoft Azure Translator (needs your API key)</label>
+      <label class="radio"><input type="radio" name="provider" value="libretranslate"> LibreTranslate (open source; set endpoint below)</label>
+    </section>
+
+    <section>
+      <h2>API keys <span class="muted">(optional)</span></h2>
+      <label class="field">
+        <span>DeepL Free API key</span>
+        <input id="deeplKey" type="text" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx">
+        <a class="hint-link" href="https://www.deepl.com/pro-api" target="_blank" rel="noopener noreferrer">Sign up for a free DeepL key &rarr;</a>
+      </label>
+      <label class="field">
+        <span>Azure Translator key</span>
+        <input id="azureKey" type="text" autocomplete="off" spellcheck="false">
+        <a class="hint-link" href="https://portal.azure.com/#create/Microsoft.CognitiveServicesTextTranslation" target="_blank" rel="noopener noreferrer">Create a free Azure Translator resource &rarr;</a>
+      </label>
+      <label class="field">
+        <span>Azure region</span>
+        <input id="azureRegion" type="text" autocomplete="off" spellcheck="false" placeholder="global">
+      </label>
+      <label class="field">
+        <span>MyMemory email <span class="muted">(raises daily limit to ~50k words)</span></span>
+        <input id="myMemoryEmail" type="email" autocomplete="off" spellcheck="false" placeholder="you@example.com">
+      </label>
+    </section>
+
+    <section>
+      <h2>LibreTranslate</h2>
+      <p class="muted">The default endpoint is the public libretranslate.com instance. You can point this at a self-hosted server. Custom hosts may require granting host permission when you save.</p>
+      <label class="field">
+        <span>Endpoint URL</span>
+        <input id="libreEndpoint" type="text" autocomplete="off" spellcheck="false" placeholder="https://libretranslate.com/translate">
+      </label>
+      <label class="field">
+        <span>API key <span class="muted">(required by some instances)</span></span>
+        <input id="libreKey" type="text" autocomplete="off" spellcheck="false">
+      </label>
+    </section>
+  </main>
+
+  <footer class="muted attribution">
+    PDF viewing is powered by <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a>, &copy; Mozilla Foundation, used under the Apache License 2.0.
+  </footer>
+
+  <div id="toast" class="toast" hidden>Saved</div>
+
+  <script src="lib/languages.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

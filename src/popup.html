@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hawk Translate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/hawk.svg" width="22" height="22" alt="">
+    <h1>Hawk Translate</h1>
+    <button id="openOptions" class="icon-btn" title="Options" aria-label="Options">&#9881;</button>
+  </header>
+
+  <main>
+    <div class="row">
+      <label class="field">From
+        <select id="from"><option value="auto">Detect</option></select>
+      </label>
+      <label class="field">To
+        <select id="to"></select>
+      </label>
+    </div>
+
+    <div class="input-wrap">
+      <textarea id="input" rows="4" placeholder="Enter text, or select text on the page..."></textarea>
+      <button id="speakerSrc" class="speaker-overlay icon-btn" title="Listen (source)" aria-label="Listen to source">&#128266;</button>
+    </div>
+
+    <div class="row row-actions">
+      <span class="hint">Ctrl/&#8984;+Enter to translate</span>
+      <button id="translate" class="primary">Translate</button>
+    </div>
+
+    <div id="output" class="output" hidden>
+      <div class="output-head">
+        <span id="provider-label" class="provider-label"></span>
+        <div class="output-head-actions">
+          <button id="saveWord" class="icon-btn" title="Save word" aria-label="Save to study list" hidden>&#9734;</button>
+          <button id="speaker" class="icon-btn" title="Listen (translation)" aria-label="Listen to translation">&#128266;</button>
+        </div>
+      </div>
+      <div id="output-text" class="output-text"></div>
+      <div id="dict" class="dict" hidden></div>
+    </div>
+
+    <div id="error-box" class="error-box" hidden>
+      <p id="error-msg" class="error-msg"></p>
+      <div id="chooser" class="chooser"></div>
+    </div>
+
+    <div class="footer-row">
+      <button id="reviewWords" class="link-btn" type="button">Review saved words</button>
+      <button id="openLocalPdf" class="link-btn" type="button">Open a local PDF&hellip;</button>
+    </div>
+  </main>
+
+  <script src="lib/languages.js"></script>
+  <script src="lib/tts.js"></script>
+  <script src="lib/savestar.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
